@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FolioSpec by JoeLabs — The 4-Stage AI Protocol for ATS-Clean CVs</title>
+  <meta name="description" content="An interactive 4-stage AI prompt protocol for building, auditing, surgically patching, and tailoring 100% ATS-clean, recruiter-ready CVs without endless AI nitpick loops.">
+  <meta name="theme-color" content="#F7F5F0">
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FolioSpec by JoeLabs">
+  <meta property="og:title" content="FolioSpec by JoeLabs — The 4-Stage AI Protocol for ATS-Clean CVs">
+  <meta property="og:description" content="Build, audit, surgically patch, and tailor 100% ATS-clean, recruiter-ready CVs with live-variable prompts and zero AI overthinking loops.">
+  <meta property="og:url" content="https://yecreate.github.io/foliospec/">
+  <meta property="og:image" content="https://yecreate.github.io/foliospec/assets/screenshots/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FolioSpec by JoeLabs — 4-Stage ATS-Clean CV Protocol">
+  <meta name="twitter:description" content="Interactive 4-stage AI prompt protocol for building and verifying ATS-safe CVs.">
+  <meta name="twitter:image" content="https://yecreate.github.io/foliospec/assets/screenshots/og-preview.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+
+  <!-- Swiss Editorial Typography: Newsreader + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a class="skip-link" href="#main-workspace">Skip to protocol workspace</a>
+
+  <!-- Top Reading & Pipeline Progress Bar -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__fill" id="reading-progress-fill"></div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY EDITORIAL NAVBAR
+       ===================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="FolioSpec by JoeLabs — Home">
+        <img
+          src="assets/logo-light.png"
+          alt="FolioSpec by JoeLabs"
+          class="brand-logo brand-logo--light"
+          height="36"
+        >
+        <img
+          src="assets/logo-dark.png"
+          alt="FolioSpec by JoeLabs"
+          class="brand-logo brand-logo--dark"
+          height="36"
+        >
+      </a>
+
+      <nav class="header-nav" aria-label="Primary sections">
+        <a href="#stage-00" class="header-nav__link">Protocol</a>
+        <a href="#ats-anatomy" class="header-nav__link">ATS Anatomy</a>
+        <a href="#bs-decoder" class="header-nav__link">BS Decoder</a>
+        <a href="#stage-05" class="header-nav__link">Launch</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="spec-pill" title="Protocol Specification Version">SPEC v1.0</span>
+        
+        <button type="button" class="nav-tour-btn" data-start-tour title="Launch Interactive UI Walkthrough">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="10 8 16 12 10 16 10 8"></polygon>
+          </svg>
+          <span class="nav-tour-btn__text">Tour</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Switch to dark theme"
+          title="Toggle Light / Dark Theme"
+        >
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <!-- TODO (Batch 6): Replace href with final repository URL once created -->
+        <a
+          href="https://github.com/yecreate"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-btn"
+          data-github-link
+          aria-label="View FolioSpec on GitHub"
+          title="GitHub Repository"
+        >
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+          <span class="github-btn__text">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       EDITORIAL HERO SECTION
+       ===================================================================== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          <span>JOELABS // OPEN CV ARCHITECTURE SPEC</span>
+        </div>
+
+        <h1 class="hero-title">
+          Build an <em>ATS-Clean</em>, Recruiter-Ready CV — Without the AI Loops.
+        </h1>
+
+        <p class="hero-lead">
+          Generic AI prompts produce broken two-column layouts, hallucinated metrics, and endless nitpick cycles.
+          <strong>FolioSpec</strong> is a disciplined 4-stage prompt pipeline that takes any background from raw notes to a locked, verified <code>.docx</code> + <code>.pdf</code> Master CV.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#stage-00" class="btn btn--primary">
+            Start the Protocol
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M19 12l-7 7-7-7"></path>
+            </svg>
+          </a>
+          <a href="#stage-01" class="btn btn--secondary">
+            Jump to Prompt #1
+          </a>
+        </div>
+
+        <dl class="hero-metrics" aria-label="Protocol highlights">
+          <div class="hero-metric">
+            <dt>Pipeline</dt>
+            <dd>4 Prompts</dd>
+          </div>
+          <div class="hero-metric">
+            <dt>Layout Lock</dt>
+            <dd>0 Tables / 0 Footers</dd>
+          </div>
+          <div class="hero-metric">
+            <dt>Compatibility</dt>
+            <dd>Claude · ChatGPT · Gemini</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Swiss Spec Sheet Overview Card -->
+      <aside class="spec-sheet reveal" aria-label="4-Stage Pipeline Overview">
+        <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
+        <span class="crop-mark crop-mark--tr" aria-hidden="true"></span>
+        <span class="crop-mark crop-mark--bl" aria-hidden="true"></span>
+        <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
+
+        <div class="spec-sheet__head">
+          <span class="mono-label">PIPELINE_SCHEMATIC</span>
+          <span class="spec-sheet__status">4 STAGES · END-TO-END</span>
+        </div>
+
+        <ol class="schematic-list">
+          <li class="schematic-item">
+            <a href="#stage-01" class="schematic-link">
+              <span class="schematic-num">01</span>
+              <div class="schematic-body">
+                <strong>Master CV Architect</strong>
+                <span>Interview → Text Gate → Matching .DOCX &amp; .PDF</span>
+              </div>
+              <span class="schematic-tag">BUILD</span>
+            </a>
+          </li>
+          <li class="schematic-item">
+            <a href="#stage-02" class="schematic-link">
+              <span class="schematic-num">02</span>
+              <div class="schematic-body">
+                <strong>Zero-BS Cross-Model Auditor</strong>
+                <span>5-Check QA with Anti-Overthinking Guardrails</span>
+              </div>
+              <span class="schematic-tag">VERIFY</span>
+            </a>
+          </li>
+          <li class="schematic-item">
+            <a href="#stage-03" class="schematic-link">
+              <span class="schematic-num">03</span>
+              <div class="schematic-body">
+                <strong>Surgical Layout-Locked Patcher</strong>
+                <span>Apply Fixes with Zero Margin or Page Drift</span>
+              </div>
+              <span class="schematic-tag">PATCH</span>
+            </a>
+          </li>
+          <li class="schematic-item">
+            <a href="#stage-04" class="schematic-link">
+              <span class="schematic-num">04</span>
+              <div class="schematic-body">
+                <strong>30-Second Role Tailor</strong>
+                <span>4 Modular Swap Zones · Zero Fabrication</span>
+              </div>
+              <span class="schematic-tag">ADAPT</span>
+            </a>
+          </li>
+        </ol>
+
+        <div class="spec-sheet__foot">
+          <span>Output Standard: Single-Column · Right-Tab Dates · Synced Metadata</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MOBILE / TABLET COMPACT STICKY STEPPER (< 1024px)
+       ===================================================================== -->
+  <nav class="mobile-stepper" aria-label="Quick stage navigation">
+    <div class="mobile-stepper__track" id="mobile-stepper-track">
+      <a href="#stage-00" class="mobile-step is-active" data-nav-target="stage-00"><span>00</span> Prep</a>
+      <a href="#stage-01" class="mobile-step" data-nav-target="stage-01"><span>01</span> Build</a>
+      <a href="#stage-02" class="mobile-step" data-nav-target="stage-02"><span>02</span> Audit</a>
+      <a href="#stage-03" class="mobile-step" data-nav-target="stage-03"><span>03</span> Patch</a>
+      <a href="#stage-04" class="mobile-step" data-nav-target="stage-04"><span>04</span> Tailor</a>
+      <a href="#ats-anatomy" class="mobile-step" data-nav-target="ats-anatomy">Anatomy</a>
+      <a href="#bs-decoder" class="mobile-step" data-nav-target="bs-decoder">Decoder</a>
+      <a href="#stage-05" class="mobile-step" data-nav-target="stage-05"><span>05</span> Launch</a>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       MAIN TWO-COLUMN WORKSPACE (STICKY RAIL + PROTOCOL STREAM)
+       ===================================================================== -->
+  <main class="workspace" id="main-workspace">
+    <div class="container workspace-grid">
+
+      <!-- LEFT STICKY PIPELINE RAIL (Desktop >= 1024px) -->
+      <aside class="pipeline-rail" aria-label="Interactive protocol navigator">
+        <div class="rail-inner">
+          <div class="rail-header">
+            <span class="mono-label">WORKFLOW NAVIGATOR</span>
+            <span class="rail-counter" id="rail-progress-counter">0 / 10 checks</span>
+          </div>
+
+          <ol class="rail-list" id="rail-nav-list">
+            <li>
+              <a href="#stage-00" class="rail-link is-active" data-nav-target="stage-00">
+                <span class="rail-node">00</span>
+                <span class="rail-text">
+                  <strong>Pre-Flight Prep</strong>
+                  <small>Inputs &amp; checklist</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#stage-01" class="rail-link" data-nav-target="stage-01">
+                <span class="rail-node">01</span>
+                <span class="rail-text">
+                  <strong>Master Architect</strong>
+                  <small>Prompt #1 · Build</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#stage-02" class="rail-link" data-nav-target="stage-02">
+                <span class="rail-node">02</span>
+                <span class="rail-text">
+                  <strong>Zero-BS Auditor</strong>
+                  <small>Prompt #2 · Verify</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#stage-03" class="rail-link" data-nav-target="stage-03">
+                <span class="rail-node">03</span>
+                <span class="rail-text">
+                  <strong>Surgical Patcher</strong>
+                  <small>Prompt #3 · Patch</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#stage-04" class="rail-link" data-nav-target="stage-04">
+                <span class="rail-node">04</span>
+                <span class="rail-text">
+                  <strong>30-Sec Tailor</strong>
+                  <small>Prompt #4 · Adapt</small>
+                </span>
+              </a>
+            </li>
+            <li class="rail-divider" aria-hidden="true"></li>
+            <li>
+              <a href="#ats-anatomy" class="rail-link" data-nav-target="ats-anatomy">
+                <span class="rail-node rail-node--aux">A</span>
+                <span class="rail-text">
+                  <strong>ATS Anatomy</strong>
+                  <small>Trap vs. Clean Fix</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#bs-decoder" class="rail-link" data-nav-target="bs-decoder">
+                <span class="rail-node rail-node--aux">B</span>
+                <span class="rail-text">
+                  <strong>AI BS Decoder</strong>
+                  <small>Signal vs. Noise</small>
+                </span>
+              </a>
+            </li>
+            <li class="rail-divider" aria-hidden="true"></li>
+            <li>
+              <a href="#stage-05" class="rail-link" data-nav-target="stage-05">
+                <span class="rail-node">05</span>
+                <span class="rail-text">
+                  <strong>Final Launch</strong>
+                  <small>Sign-off &amp; Ship</small>
+                </span>
+              </a>
+            </li>
+          </ol>
+
+          <div class="rail-footer-card">
+            <p class="rail-tip">
+              <strong>Pro rule:</strong> Build in <strong>Claude</strong> or <strong>ChatGPT</strong>, then run Stage 02 in a <em>different</em> model for an unbiased blind audit.
+            </p>
+            <a href="#variable-bar" class="rail-jump-vars">
+              Configure Prompt Variables ↑
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN PROTOCOL CONTENT STREAM -->
+      <div class="protocol-stream">
+
+        <!-- ===============================================================
+             SMART PROMPT VARIABLE BAR (Live-Syncs All 4 Prompts)
+             =============================================================== -->
+        <section class="var-panel reveal" id="variable-bar" aria-labelledby="var-panel-title">
+          <div class="var-panel__top">
+            <div>
+              <span class="mono-label">SMART VARIABLE ENGINE</span>
+              <h2 class="var-panel__title" id="var-panel-title">Configure Once — Inject Into Every Prompt Live</h2>
+            </div>
+            <div class="var-live-badge">
+              <span class="var-live-badge__pulse" aria-hidden="true"></span>
+              <span>LIVE SYNC ACTIVE</span>
+            </div>
+          </div>
+
+          <div class="var-grid">
+            <div class="var-field">
+              <label for="var-date" class="var-label">
+                Reference Month / Year
+                <code>{{CURRENT_DATE}}</code>
+              </label>
+              <input
+                type="text"
+                id="var-date"
+                class="var-input"
+                value="December 2026"
+                placeholder="e.g., December 2026"
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="var-field">
+              <span class="var-label" id="var-paper-label">
+                Paper Size
+                <code>{{PAPER_SIZE}}</code>
+              </span>
+              <div class="segmented-control" role="group" aria-labelledby="var-paper-label" id="var-paper-group">
+                <button type="button" class="seg-btn is-active" data-paper="A4" aria-pressed="true">A4 (Global)</button>
+                <button type="button" class="seg-btn" data-paper="US Letter" aria-pressed="false">US Letter</button>
+              </div>
+            </div>
+
+            <div class="var-field">
+              <label for="var-length" class="var-label">
+                Target Page Lock
+                <code>{{TARGET_LENGTH}}</code>
+              </label>
+              <select id="var-length" class="var-select">
+                <option value="Auto (1 exact page if <3 yrs experience; 2 exact pages if extensive work & projects)">Auto (1 or 2 Exact Pages)</option>
+                <option value="Exact 1 Page">Exact 1 Page</option>
+                <option value="Exact 2 Pages">Exact 2 Pages</option>
+              </select>
+            </div>
+
+            <div class="var-field var-field--wide">
+              <label for="var-role" class="var-label">
+                Target Role / Scope
+                <code>{{TARGET_ROLE}}</code>
+              </label>
+              <input
+                type="text"
+                id="var-role"
+                class="var-input"
+                value="Universal Master CV (internships, junior/mid roles, remote & on-site)"
+                placeholder="e.g., Backend Engineer, Product Designer, Universal Master CV"
+                autocomplete="off"
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             STAGE 00 — PRE-FLIGHT PREPARATION CHECKLIST
+             =============================================================== -->
+        <section class="stage-section reveal" id="stage-00" aria-labelledby="stage-00-title">
+          <div class="stage-head">
+            <div class="stage-kicker">
+              <span class="stage-code">STAGE_00 // PRE-FLIGHT</span>
+              <span class="stage-badge">2-Min Setup</span>
+            </div>
+            <h2 class="stage-title" id="stage-00-title">Gather Your Raw Materials First</h2>
+            <p class="stage-summary">
+              Before opening an AI chat, collect these five items so Stage 01 can interview you accurately and zero timelines or credentials get missed. Progress saves automatically in your browser.
+            </p>
+          </div>
+
+          <div class="checklist-card">
+            <div class="checklist-card__header">
+              <span class="checklist-progress-text" id="preflight-progress">0 of 5 completed</span>
+              <button type="button" class="text-reset-btn" data-reset-checklist="preflight">Reset</button>
+            </div>
+            <ul class="checklist" id="preflight-checklist">
+              <li class="checklist-item">
+                <label class="check-label">
+                  <input type="checkbox" class="check-input" data-check-id="pre-old-cv" data-group="preflight">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-copy">
+                    <strong>Gather your existing CV, LinkedIn export, or rough career notes</strong>
+                    <small>Even messy bullet lists or outdated resumes work—Stage 01 extracts the real substance.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="checklist-item">
+                <label class="check-label">
+                  <input type="checkbox" class="check-input" data-check-id="pre-dates" data-group="preflight">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-copy">
+                    <strong>Verify exact start/end months for roles, education, and top projects</strong>
+                    <small>Prevents timeline math errors and clarifies concurrent or part-time overlapping roles.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="checklist-item">
+                <label class="check-label">
+                  <input type="checkbox" class="check-input" data-check-id="pre-links" data-group="preflight">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-copy">
+                    <strong>Collect clean, working URLs (LinkedIn, GitHub, Portfolio, Credly)</strong>
+                    <small>Strip tracking parameters and confirm profiles are set to Public.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="checklist-item">
+                <label class="check-label">
+                  <input type="checkbox" class="check-input" data-check-id="pre-certs" data-group="preflight">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-copy">
+                    <strong>Separate official proctored certifications from completed training courses</strong>
+                    <small>Honest labeling prevents background-check flags and technical interview traps.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="checklist-item">
+                <label class="check-label">
+                  <input type="checkbox" class="check-input" data-check-id="pre-model" data-group="preflight">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-copy">
+                    <strong>Choose a code-capable AI model for Stage 01 (Claude or ChatGPT)</strong>
+                    <small>You need an AI that can run Python to build clean .docx + .pdf files and visually inspect rendered pages.</small>
+                  </span>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             STAGE 01 — MASTER CV ARCHITECT (PROMPT #1)
+             =============================================================== -->
+        <article class="stage-section reveal" id="stage-01" data-prompt-stage="architect" aria-labelledby="stage-01-title">
+          <div class="stage-head">
+            <div class="stage-kicker">
+              <span class="stage-code">STAGE_01 // BUILD</span>
+              <span class="stage-badge">3-Phase Guided Build</span>
+            </div>
+            <h2 class="stage-title" id="stage-01-title">Build Your ATS-Safe Master CV (DOCX + PDF)</h2>
+            <p class="stage-summary">
+              Forces the AI to interview you first, draft plain text for your review, and only then generate matching single-column <code>.docx</code> and <code>.pdf</code> files with right-aligned tab stops and a visual page check.
+            </p>
+          </div>
+
+          <div class="meta-strip">
+            <div class="meta-cell">
+              <span class="meta-cell__label">Best AI Model</span>
+              <span class="meta-cell__value">Claude or ChatGPT (Python file export enabled)</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-cell__label">How to Run</span>
+              <span class="meta-cell__value">Start a brand-new chat with your old CV or rough notes attached.</span>
+            </div>
+          </div>
+
+          <div class="flow-grid">
+            <div class="flow-card">
+              <h3 class="sub-heading">What the AI Will Do</h3>
+              <ol class="phase-steps">
+                <li>
+                  <strong>Phase 1 — Structured Interview</strong>
+                  <p>The AI pauses immediately and asks 5 numbered clarifying questions (target roles, page count, missing projects/links, concurrent/part-time framing, GPA preference). It will NOT generate the CV yet.</p>
+                </li>
+                <li>
+                  <strong>Phase 2 — Full Text Draft</strong>
+                  <p>After your answers, the AI outputs the complete CV in chat plus a short summary of strategic framing decisions—and waits for your explicit approval.</p>
+                </li>
+                <li>
+                  <strong>Phase 3 — Dual Export &amp; Visual Check</strong>
+                  <p>Once approved, the AI generates matching <code>FirstName_LastName_CV.docx</code> and <code>.pdf</code> files, renders every PDF page as an image, and verifies page lock, alignment, hyperlinks, and metadata.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="gate-column">
+              <div class="deliverables-card">
+                <h3 class="sub-heading">Expected Deliverables</h3>
+                <ul class="deliverables-list">
+                  <li><code>FirstName_LastName_CV.docx</code> (editable ATS-clean master)</li>
+                  <li><code>FirstName_LastName_CV.pdf</code> (exact layout-matched PDF)</li>
+                  <li>AI confirmation of visual page inspection</li>
+                </ul>
+              </div>
+
+              <div class="human-gate">
+                <div class="human-gate__head">
+                  <span class="human-gate__tag">HUMAN REVIEW GATE</span>
+                  <h4>Check Before Approving Phase 3 Export</h4>
+                </div>
+                <ul>
+                  <li>Confirm total years of experience are separated honestly across domains (never imply 5 years in a tool you learned last month).</li>
+                  <li>Check that multiple roles at the same employer are grouped under <strong>ONE</strong> employer header so ATS parsers don't double-count years.</li>
+                  <li>Verify academic prototypes aren't phrased like live commercial deployments, and zero fabricated metrics snuck in.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prompt Terminal Block -->
+          <div class="prompt-card" data-prompt-card="architect">
+            <div class="prompt-card__bar">
+              <div class="prompt-card__file">
+                <span class="file-dot" aria-hidden="true"></span>
+                <code>prompts/01-cv-architect.md</code>
+                <span class="var-chip-inline">4 live vars</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy-prompt="architect">
+                <svg class="copy-btn__icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="copy-btn__icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span class="copy-btn__label">Copy Prompt #1</span>
+              </button>
+            </div>
+
+            <pre class="prompt-code"><code id="prompt-code-architect">You are a Senior Recruiter, ATS Architecture Specialist, and Executive CV Designer. Help me build a clean, modern, 100% ATS-friendly Master CV that looks sharp to human recruiters and works across job portals, remote platforms, and on-site applications.
+
+### SESSION PARAMETERS
+- **Current Reference Date:** <mark class="var-token">December 2026</mark> (treat dates up to this month as current/past, not future dates)
+- **Paper Size:** <mark class="var-token">A4</mark>
+- **Target Page Length:** <mark class="var-token">Auto (1 exact page if &lt;3 yrs experience; 2 exact pages if extensive work &amp; projects)</mark>
+- **Target Scope / Role:** <mark class="var-token">Universal Master CV (internships, junior/mid roles, remote &amp; on-site)</mark>
+
+Follow this exact 3-phase workflow. Do NOT skip ahead to the next phase without my explicit approval.
+
+---
+
+### PHASE 1 — INTERVIEW FIRST (DO NOT GENERATE THE CV YET)
+Read anything I attach or paste below (old CV, LinkedIn profile, rough notes, or nothing at all). Before writing a single line of the CV, ask me a concise, numbered set of specific questions to close every gap:
+1. **Target &amp; Scope:** Confirm my target roles, industries, and regions...
+2. **Page-Count Fit:** Evaluate my experience level and confirm 1 exact page vs. 2 exact pages...
+3. **Missing Substance:** Ask about unlisted projects, tools, certifications, awards, or links...
+4. **Accuracy &amp; Framing Clarifications:** Clarify concurrent/part-time roles, coursework vs. proctored certs, prototypes vs. production...
+5. **Optional Inclusions:** Ask about GPA (advise omitting unless competitive) and extracurriculars...
+
+[Full Master Prompt #1 auto-hydrates from js/prompts-data.js in Batch 4]</code></pre>
+
+            <div class="prompt-card__launch">
+              <span class="launch-label">Quick-Launch AI:</span>
+              <div class="launch-links">
+                <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" class="launch-pill">Claude ↗</a>
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="launch-pill">ChatGPT ↗</a>
+                <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="launch-pill">Gemini ↗</a>
+              </div>
+              <a href="prompts/01-cv-architect.md" class="raw-md-link" target="_blank" rel="noopener noreferrer">Raw .md</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             STAGE 02 — ZERO-BS AUDITOR (PROMPT #2)
+             =============================================================== -->
+        <article class="stage-section reveal" id="stage-02" data-prompt-stage="auditor" aria-labelledby="stage-02-title">
+          <div class="stage-head">
+            <div class="stage-kicker">
+              <span class="stage-code">STAGE_02 // VERIFY</span>
+              <span class="stage-badge">Anti-Overthinking QA</span>
+            </div>
+            <h2 class="stage-title" id="stage-02-title">Cross-Model Pre-Submission Audit</h2>
+            <p class="stage-summary">
+              Runs a grounded 5-check audit across ATS internals, rendered PDF layout, copy mechanics, timeline math, and credibility—explicitly blocking classic AI nitpicking loops.
+            </p>
+          </div>
+
+          <div class="meta-strip">
+            <div class="meta-cell">
+              <span class="meta-cell__label">Best AI Model</span>
+              <span class="meta-cell__value">A SECOND AI model (e.g., built in Claude → audit in ChatGPT or Gemini)</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-cell__label">How to Run</span>
+              <span class="meta-cell__value">Open a FRESH chat and attach BOTH your final .pdf and .docx files.</span>
+            </div>
+          </div>
+
+          <div class="flow-grid">
+            <div class="flow-card">
+              <h3 class="sub-heading">What the AI Will Do</h3>
+              <ol class="phase-steps">
+                <li>
+                  <strong>Dual-File Structural Inspection</strong>
+                  <p>Checks DOCX XML structure (0 tables, 0 text boxes, hidden Title/Subject metadata) alongside rendered PDF pages and text extraction order.</p>
+                </li>
+                <li>
+                  <strong>High-Signal Blocker Table</strong>
+                  <p>Lists ONLY genuine defects that hurt ATS parsing, recruiter trust, or background checks—with exact drop-in fixes—or states <em>"None — 0 blockers found."</em></p>
+                </li>
+                <li>
+                  <strong>4-Axis Score &amp; Hard Verdict</strong>
+                  <p>Scores ATS Safety, Visual &amp; Page Fit, Copy &amp; Mechanics, and Credibility &amp; Compliance out of 100, ending with <strong>READY TO SUBMIT</strong> or <strong>FIX FIRST</strong>.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="gate-column">
+              <div class="deliverables-card">
+                <h3 class="sub-heading">Expected Deliverables</h3>
+                <ul class="deliverables-list">
+                  <li>Blockers Table (with exact drop-in fixes)</li>
+                  <li>Max 3 Optional Polish items (safe to ignore)</li>
+                  <li>4-Axis Score + READY TO SUBMIT / FIX FIRST verdict</li>
+                </ul>
+              </div>
+
+              <div class="human-gate">
+                <div class="human-gate__head">
+                  <span class="human-gate__tag">HUMAN TRIAGE GATE</span>
+                  <h4>Filter Real Catches from AI Noise</h4>
+                </div>
+                <ul>
+                  <li>If the audit returns <strong>0 blockers</strong> and READY TO SUBMIT, stop tweaking immediately and jump to Stage 05.</li>
+                  <li>If real blockers appear (metadata mismatch, broken chronology, fragments), carry ONLY those into Stage 03.</li>
+                  <li>Never run endless blind audit loops—one clean cross-model audit plus one surgical patch is the sweet spot.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card" data-prompt-card="auditor">
+            <div class="prompt-card__bar">
+              <div class="prompt-card__file">
+                <span class="file-dot" aria-hidden="true"></span>
+                <code>prompts/02-zero-bs-auditor.md</code>
+                <span class="var-chip-inline">2 live vars</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy-prompt="auditor">
+                <svg class="copy-btn__icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="copy-btn__icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span class="copy-btn__label">Copy Prompt #2</span>
+              </button>
+            </div>
+
+            <pre class="prompt-code"><code id="prompt-code-auditor">You are a pragmatic Senior Hiring Manager and ATS Quality Assurance Specialist conducting a FINAL PRE-SUBMISSION AUDIT on my CV (both PDF and DOCX attached).
+
+### CONTEXT
+- **Current Reference Date:** <mark class="var-token">December 2026</mark> — do NOT flag dates up to this month as future dates.
+- **Target Scope / Role:** <mark class="var-token">Universal Master CV (internships, junior/mid roles, remote &amp; on-site)</mark>
+
+---
+
+### ANTI-OVERTHINKING RULES (READ CAREFULLY)
+Do NOT act like a pedantic critic trying to justify your response by manufacturing defects. If the CV is solid and has zero real blockers, state that plainly and declare it **READY TO SUBMIT**.
+
+[Full Zero-BS Auditor Prompt #2 auto-hydrates from js/prompts-data.js in Batch 4]</code></pre>
+
+            <div class="prompt-card__launch">
+              <span class="launch-label">Quick-Launch AI:</span>
+              <div class="launch-links">
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="launch-pill">ChatGPT ↗</a>
+                <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" class="launch-pill">Claude ↗</a>
+                <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="launch-pill">Gemini ↗</a>
+              </div>
+              <a href="prompts/02-zero-bs-auditor.md" class="raw-md-link" target="_blank" rel="noopener noreferrer">Raw .md</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             STAGE 03 — SURGICAL PATCHER (PROMPT #3)
+             =============================================================== -->
+        <article class="stage-section reveal" id="stage-03" data-prompt-stage="patcher" aria-labelledby="stage-03-title">
+          <div class="stage-head">
+            <div class="stage-kicker">
+              <span class="stage-code">STAGE_03 // PATCH</span>
+              <span class="stage-badge">Zero Layout Drift</span>
+            </div>
+            <h2 class="stage-title" id="stage-03-title">Layout-Locked Surgical Patcher</h2>
+            <p class="stage-summary">
+              Solves the #1 post-audit frustration: applies ONLY your approved text and metadata fixes while strictly locking page count, margins, tab stops, hyperlinks, and untouched sections.
+            </p>
+          </div>
+
+          <div class="meta-strip">
+            <div class="meta-cell">
+              <span class="meta-cell__label">Best AI Model</span>
+              <span class="meta-cell__value">Same code-capable AI used in Stage 01 (Claude or ChatGPT)</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-cell__label">How to Run</span>
+              <span class="meta-cell__value">Attach your latest .docx and paste ONLY the approved fixes from Stage 02.</span>
+            </div>
+          </div>
+
+          <div class="flow-grid">
+            <div class="flow-card">
+              <h3 class="sub-heading">What the AI Will Do</h3>
+              <ol class="phase-steps">
+                <li>
+                  <strong>Strict Diff Application</strong>
+                  <p>Edits only the exact sections and document metadata properties you list—never rewrites untouched bullets or re-styles your typography.</p>
+                </li>
+                <li>
+                  <strong>Dual Re-Export</strong>
+                  <p>Outputs freshly synced <code>.docx</code> and <code>.pdf</code> files with matching Title/Subject metadata and 0 tables, 0 text boxes, and 0 running footers.</p>
+                </li>
+                <li>
+                  <strong>6-Point Visual Diff Verification</strong>
+                  <p>Renders every page of the patched PDF to confirm zero page overflow, zero wrapped dates, and zero single-word orphan lines.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="gate-column">
+              <div class="deliverables-card">
+                <h3 class="sub-heading">Expected Deliverables</h3>
+                <ul class="deliverables-list">
+                  <li>Patched <code>FirstName_LastName_CV.docx</code></li>
+                  <li>Patched <code>FirstName_LastName_CV.pdf</code></li>
+                  <li>6-point layout &amp; metadata lock confirmation</li>
+                </ul>
+              </div>
+
+              <div class="human-gate">
+                <div class="human-gate__head">
+                  <span class="human-gate__tag">HUMAN VERIFICATION GATE</span>
+                  <h4>Confirm Every Patch Visually</h4>
+                </div>
+                <ul>
+                  <li>Open the patched PDF locally and check that every single requested edit actually landed on Page 1 &amp; Page 2.</li>
+                  <li>Click-test email, LinkedIn, GitHub, and credential hyperlinks in an Incognito browser window.</li>
+                  <li>Press <code>Ctrl+D</code> / <code>Cmd+D</code> in your PDF viewer to verify hidden <strong>Subject</strong> metadata matches your visible headline.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card" data-prompt-card="patcher">
+            <div class="prompt-card__bar">
+              <div class="prompt-card__file">
+                <span class="file-dot" aria-hidden="true"></span>
+                <code>prompts/03-surgical-patcher.md</code>
+                <span class="var-chip-inline">2 live vars</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy-prompt="patcher">
+                <svg class="copy-btn__icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="copy-btn__icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span class="copy-btn__label">Copy Prompt #3</span>
+              </button>
+            </div>
+
+            <pre class="prompt-code"><code id="prompt-code-patcher">Update the attached CV (`.docx`) by applying **ONLY** the exact content patches listed below, then export both updated, word-for-word matching files named `FirstName_LastName_CV.docx` and `FirstName_LastName_CV.pdf`.
+
+### STRICT LAYOUT, ATS &amp; PRESERVATION LOCK (DO NOT VIOLATE)
+1. **Exact Page &amp; Margin Lock:** Keep the document locked to **<mark class="var-token">Auto (1 exact page if &lt;3 yrs experience; 2 exact pages if extensive work &amp; projects)</mark>** on **<mark class="var-token">A4</mark>** paper with `0.5"` margins on all sides.
+
+[Full Surgical Patcher Prompt #3 auto-hydrates from js/prompts-data.js in Batch 4]</code></pre>
+
+            <div class="prompt-card__launch">
+              <span class="launch-label">Quick-Launch AI:</span>
+              <div class="launch-links">
+                <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" class="launch-pill">Claude ↗</a>
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="launch-pill">ChatGPT ↗</a>
+                <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="launch-pill">Gemini ↗</a>
+              </div>
+              <a href="prompts/03-surgical-patcher.md" class="raw-md-link" target="_blank" rel="noopener noreferrer">Raw .md</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             STAGE 04 — 30-SECOND ROLE TAILOR (PROMPT #4)
+             =============================================================== -->
+        <article class="stage-section reveal" id="stage-04" data-prompt-stage="tailor" aria-labelledby="stage-04-title">
+          <div class="stage-head">
+            <div class="stage-kicker">
+              <span class="stage-code">STAGE_04 // ADAPT</span>
+              <span class="stage-badge">Swap-Zone Engine</span>
+            </div>
+            <h2 class="stage-title" id="stage-04-title">30-Second Modular Role Tailor</h2>
+            <p class="stage-summary">
+              Keep your Master CV untouched for 80% of applications. For high-priority roles, adapt ONLY the 4 modular Swap Zones (Headline, Summary, Skills order, Top Projects) with line-length parity and zero fabrication.
+            </p>
+          </div>
+
+          <div class="meta-strip">
+            <div class="meta-cell">
+              <span class="meta-cell__label">Best AI Model</span>
+              <span class="meta-cell__value">Claude, ChatGPT, or Gemini</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-cell__label">How to Run</span>
+              <span class="meta-cell__value">Run in a quick new chat with your Master CV + Target Job Description.</span>
+            </div>
+          </div>
+
+          <div class="flow-grid">
+            <div class="flow-card">
+              <h3 class="sub-heading">What the AI Will Do</h3>
+              <ol class="phase-steps">
+                <li>
+                  <strong>Match &amp; Honest Gap Snapshot</strong>
+                  <p>Highlights your top 3 verified strengths for the role AND surfaces genuine JD gaps separately so you never fake missing tools.</p>
+                </li>
+                <li>
+                  <strong>4 Drop-In Swap Zones</strong>
+                  <p>Produces exact <code>BEFORE → AFTER</code> blocks for Headline, Summary, Skills order, and Project prioritization with matched line lengths.</p>
+                </li>
+                <li>
+                  <strong>Optional 1-Click Export</strong>
+                  <p>Paste the 4 blocks into your <code>.docx</code> in 30 seconds, or ask the AI to apply them and export a tailored <code>.pdf</code> with layout locked.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="gate-column">
+              <div class="deliverables-card">
+                <h3 class="sub-heading">Expected Deliverables</h3>
+                <ul class="deliverables-list">
+                  <li>Match &amp; Honest Gap Snapshot</li>
+                  <li>4 Line-Length-Matched Drop-In Swap Zones</li>
+                  <li>Optional role-tailored <code>.docx</code> + <code>.pdf</code> export</li>
+                </ul>
+              </div>
+
+              <div class="human-gate">
+                <div class="human-gate__head">
+                  <span class="human-gate__tag">HUMAN HONESTY CHECK</span>
+                  <h4>Defend Every Keyword in Interviews</h4>
+                </div>
+                <ul>
+                  <li>Confirm every surfaced skill or keyword is something you can confidently explain in a 2-minute technical question.</li>
+                  <li>Save tailored exports cleanly as <code>FirstName_LastName_CV_Company.pdf</code> while keeping your Master CV untouched.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-card" data-prompt-card="tailor">
+            <div class="prompt-card__bar">
+              <div class="prompt-card__file">
+                <span class="file-dot" aria-hidden="true"></span>
+                <code>prompts/04-role-tailor.md</code>
+                <span class="var-chip-inline">3 live vars</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy-prompt="tailor">
+                <svg class="copy-btn__icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="copy-btn__icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span class="copy-btn__label">Copy Prompt #4</span>
+              </button>
+            </div>
+
+            <pre class="prompt-code"><code id="prompt-code-tailor">You are a Technical Recruiter and Precision CV Strategist. Adapt my verified Master CV to the specific Job Description below using **ONLY minimal, high-leverage Swap Zone edits** so I can tailor my application in under 30 seconds without rebuilding my layout or fabricating experience.
+
+### SESSION PARAMETERS
+- **Target Role / Angle:** <mark class="var-token">Universal Master CV (internships, junior/mid roles, remote &amp; on-site)</mark>
+- **Layout Lock:** <mark class="var-token">Auto (1 exact page if &lt;3 yrs experience; 2 exact pages if extensive work &amp; projects)</mark> (<mark class="var-token">A4</mark>) — preserve approximate line-length parity.
+
+[Full 30-Second Role Tailor Prompt #4 auto-hydrates from js/prompts-data.js in Batch 4]</code></pre>
+
+            <div class="prompt-card__launch">
+              <span class="launch-label">Quick-Launch AI:</span>
+              <div class="launch-links">
+                <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" class="launch-pill">Claude ↗</a>
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="launch-pill">ChatGPT ↗</a>
+                <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="launch-pill">Gemini ↗</a>
+              </div>
+              <a href="prompts/04-role-tailor.md" class="raw-md-link" target="_blank" rel="noopener noreferrer">Raw .md</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             INTERACTIVE ANATOMY — ATS TRAP VS. FOLIOSPEC CLEAN FIX
+             =============================================================== -->
+        <section class="stage-section reveal" id="ats-anatomy" aria-labelledby="ats-anatomy-title">
+          <div class="stage-head">
+            <div class="stage-kicker">
+              <span class="stage-code">VISUAL_SPEC // ANATOMY</span>
+              <span class="stage-badge">Why Every Rule Exists</span>
+            </div>
+            <h2 class="stage-title" id="ats-anatomy-title">ATS Trap vs. FolioSpec Clean Architecture</h2>
+            <p class="stage-summary">
+              ATS-friendly does <em>not</em> mean ugly. Flip between a typical graphic resume template that chokes enterprise parsers and the FolioSpec single-column editorial structure.
+            </p>
+          </div>
+
+          <div class="anatomy-shell" data-anatomy-mode="clean" id="anatomy-shell">
+            <div class="anatomy-toolbar">
+              <div class="segmented-control" role="tablist" aria-label="Compare CV layouts">
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-anatomy-btn="trap">
+                  ✕ ATS-Hostile Trap
+                </button>
+                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-anatomy-btn="clean">
+                  ✓ FolioSpec Clean Fix
+                </button>
+              </div>
+              <span class="anatomy-hint">Toggle to compare parser output</span>
+            </div>
+
+            <div class="anatomy-grid">
+              <!-- VIEW 1: ATS-HOSTILE TRAP -->
+              <div class="anatomy-pane anatomy-pane--trap" data-anatomy-pane="trap">
+                <div class="mini-sheet mini-sheet--trap" aria-label="Example of ATS-hostile two-column resume layout">
+                  <div class="mini-trap-sidebar">
+                    <div class="mini-avatar">PHOTO</div>
+                    <div class="mini-trap-block">
+                      <span class="mini-label">SKILLS</span>
+                      <div class="mini-dots">Python <span>●●●●○</span></div>
+                      <div class="mini-dots">Cloud <span>●●●○○</span></div>
+                      <div class="mini-dots">SQL <span>●●●●○</span></div>
+                    </div>
+                    <div class="mini-trap-block">
+                      <span class="mini-label">INFO</span>
+                      <div class="mini-line-sm">Age · Marital</div>
+                      <div class="mini-line-sm">raw-https-link</div>
+                    </div>
+                  </div>
+                  <div class="mini-trap-main">
+                    <div class="mini-trap-name">ALEX RIVERA</div>
+                    <div class="mini-trap-role">Lead AI &amp; Systems Ninja</div>
+                    <div class="mini-trap-sec">EXPERIENCE (TABLE)</div>
+                    <div class="mini-line"></div>
+                    <div class="mini-line mini-line--med"></div>
+                    <div class="mini-trap-sec">PROJECTS</div>
+                    <div class="mini-line"></div>
+                    <div class="mini-line mini-line--short"></div>
+                    <div class="mini-trap-footer">Page 1 of 2 — Slices ATS Text Layer!</div>
+                  </div>
+                </div>
+
+                <ul class="anatomy-notes anatomy-notes--trap">
+                  <li><strong>2-Column Tables Scramble Reading Order:</strong> Legacy ATS parsers merge sidebar skills straight into Experience sentences.</li>
+                  <li><strong>Skill Dots &amp; Progress Bars Parse as Junk:</strong> Visual dots translate into blank lines or garbled Unicode bullets.</li>
+                  <li><strong>Running Footers Intersect Body Text:</strong> "Page 1 of 2" injects itself mid-section during PDF text extraction.</li>
+                  <li><strong>Photos &amp; Personal Disclosures:</strong> Trigger fair-hiring auto-rejection in US/UK/global remote workflows.</li>
+                </ul>
+              </div>
+
+              <!-- VIEW 2: FOLIOSPEC CLEAN FIX -->
+              <div class="anatomy-pane anatomy-pane--clean is-visible" data-anatomy-pane="clean">
+                <div class="mini-sheet mini-sheet--clean" aria-label="Example of FolioSpec ATS-clean single-column layout">
+                  <div class="mini-clean-header">
+                    <div class="mini-clean-name">ALEX RIVERA</div>
+                    <div class="mini-clean-sub">Software &amp; Systems Developer</div>
+                    <div class="mini-clean-contact">City, Country · email@domain.com · linkedin.com/in/alex · github.com/alex</div>
+                  </div>
+
+                  <div class="mini-clean-sec">
+                    <span>EXPERIENCE</span>
+                  </div>
+                  <div class="mini-clean-row">
+                    <strong>Systems Developer (Part-Time)</strong>
+                    <span class="mini-tab-date">Aug 2023 – Present</span>
+                  </div>
+                  <div class="mini-line"></div>
+                  <div class="mini-line mini-line--med"></div>
+
+                  <div class="mini-clean-sec">
+                    <span>SELECTED PROJECTS</span>
+                  </div>
+                  <div class="mini-clean-row">
+                    <strong>Automated Telemetry Dashboard</strong>
+                    <span class="mini-tab-date">Nov 2026</span>
+                  </div>
+                  <div class="mini-line"></div>
+                  <div class="mini-line mini-line--short"></div>
+
+                  <div class="mini-clean-badge">0 Tables · 0 Footers · Synced PDF Metadata</div>
+                </div>
+
+                <ul class="anatomy-notes anatomy-notes--clean">
+                  <li><strong>Single-Column Linear Hierarchy:</strong> 100% deterministic top-to-bottom parsing across Workday, Greenhouse, and Lever.</li>
+                  <li><strong>Right-Aligned Tab Stops (Zero Tables):</strong> Crisp visual date columns for human recruiters while staying pure linear text for ATS.</li>
+                  <li><strong>Disciplined Deep Navy (<code>#1B365D</code>) Accent:</strong> High editorial polish via typography and 1px section rules—zero graphic gimmicks.</li>
+                  <li><strong>Synced Hidden File Metadata:</strong> Embedded DOCX/PDF <code>Title</code> &amp; <code>Subject</code> match your visible headline verbatim.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             INTERACTIVE SECTION — THE AI BS DECODER
+             =============================================================== -->
+        <section class="stage-section reveal" id="bs-decoder" aria-labelledby="bs-decoder-title">
+          <div class="stage-head">
+            <div class="stage-kicker">
+              <span class="stage-code">SIGNAL_FILTER // DECODER</span>
+              <span class="stage-badge">Battle-Tested Rules</span>
+            </div>
+            <h2 class="stage-title" id="bs-decoder-title">The AI BS Decoder: Real Blockers vs. AI Overthinking</h2>
+            <p class="stage-summary">
+              When you ask an AI to "be ruthless," it mixes genuine high-impact catches with pedantic noise. Click any card below to see what actually warrants a fix—and what to ignore immediately.
+            </p>
+          </div>
+
+          <div class="decoder-filters" role="group" aria-label="Filter decoder cards">
+            <button type="button" class="filter-pill is-active" data-bs-filter="all">All Insights (8)</button>
+            <button type="button" class="filter-pill filter-pill--blocker" data-bs-filter="blocker">Real Blockers (4)</button>
+            <button type="button" class="filter-pill filter-pill--noise" data-bs-filter="noise">AI Overthinking (4)</button>
+          </div>
+
+          <div class="decoder-grid" id="bs-decoder-grid">
+            <details class="decoder-card decoder-card--blocker" data-bs-type="blocker" open>
+              <summary class="decoder-card__summary">
+                <span class="decoder-tag decoder-tag--blocker">REAL BLOCKER</span>
+                <span class="decoder-card__title">Hidden PDF / DOCX Subject Metadata Mismatch</span>
+                <span class="decoder-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="decoder-card__body">
+                <p class="decoder-claim"><strong>What happens:</strong> Visible headline says "Software Developer", but hidden file properties still say "Engineer".</p>
+                <p class="decoder-verdict"><strong>Verdict:</strong> Fix this every time. Enterprise ATS parsers and strict reviewers read embedded Document Properties—sync Title &amp; Subject in Stage 03 before exporting.</p>
+              </div>
+            </details>
+
+            <details class="decoder-card decoder-card--noise" data-bs-type="noise" open>
+              <summary class="decoder-card__summary">
+                <span class="decoder-tag decoder-tag--noise">AI OVERTHINKING</span>
+                <span class="decoder-card__title">Demanding You Add a Missing GPA</span>
+                <span class="decoder-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="decoder-card__body">
+                <p class="decoder-claim"><strong>What happens:</strong> AI flags "Education section omits GPA" as a MAJOR credibility defect.</p>
+                <p class="decoder-verdict"><strong>Verdict:</strong> Ignore completely. Candidates intentionally omit non-competitive GPAs—leaving a sub-3.0 GPA off your CV is universally standard practice.</p>
+              </div>
+            </details>
+
+            <details class="decoder-card decoder-card--blocker" data-bs-type="blocker">
+              <summary class="decoder-card__summary">
+                <span class="decoder-tag decoder-tag--blocker">REAL BLOCKER</span>
+                <span class="decoder-card__title">Running "Page 1 of 2" Footer Slicing Body Text</span>
+                <span class="decoder-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="decoder-card__body">
+                <p class="decoder-claim"><strong>What happens:</strong> PDF text extraction injects the running footer right through the middle of Certifications or Experience.</p>
+                <p class="decoder-verdict"><strong>Verdict:</strong> Delete running headers and footers completely. A 1- or 2-page CV never needs page numbers, keeping ATS reading order 100% linear.</p>
+              </div>
+            </details>
+
+            <details class="decoder-card decoder-card--noise" data-bs-type="noise">
+              <summary class="decoder-card__summary">
+                <span class="decoder-tag decoder-tag--noise">AI OVERTHINKING</span>
+                <span class="decoder-card__title">Forcing Synthetic "[N]+" Metrics on Every Bullet</span>
+                <span class="decoder-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="decoder-card__body">
+                <p class="decoder-claim"><strong>What happens:</strong> AI tells you to stuff "repaired [N]+ units" or "ranked 1st of [N] teams" into every single line.</p>
+                <p class="decoder-verdict"><strong>Verdict:</strong> Ignore unless you have real, verifiable numbers. Fabricated or bloated counts crumble in 10 seconds during an interview.</p>
+              </div>
+            </details>
+
+            <details class="decoder-card decoder-card--blocker" data-bs-type="blocker">
+              <summary class="decoder-card__summary">
+                <span class="decoder-tag decoder-tag--blocker">REAL BLOCKER</span>
+                <span class="decoder-card__title">Inflated Multi-Domain Scope or "Production" Claims</span>
+                <span class="decoder-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="decoder-card__body">
+                <p class="decoder-claim"><strong>What happens:</strong> Summary implies 5+ years across all 4 listed domains, or calls an academic project "validated in production".</p>
+                <p class="decoder-verdict"><strong>Verdict:</strong> Fix immediately. Separate exact timelines honestly across domains and drop unsupported "production/commercial" adjectives.</p>
+              </div>
+            </details>
+
+            <details class="decoder-card decoder-card--noise" data-bs-type="noise">
+              <summary class="decoder-card__summary">
+                <span class="decoder-tag decoder-tag--noise">AI OVERTHINKING</span>
+                <span class="decoder-card__title">Adding Defensive Negative Disclaimers</span>
+                <span class="decoder-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="decoder-card__body">
+                <p class="decoder-claim"><strong>What happens:</strong> AI tells you to write "(not an official certification)" next to an entry already titled "Training (130 Hours)".</p>
+                <p class="decoder-verdict"><strong>Verdict:</strong> Ignore completely. Honest positive labels ("Course Completion", "Training") are already transparent—negative disclaimers look insecure.</p>
+              </div>
+            </details>
+
+            <details class="decoder-card decoder-card--blocker" data-bs-type="blocker">
+              <summary class="decoder-card__summary">
+                <span class="decoder-tag decoder-tag--blocker">REAL BLOCKER</span>
+                <span class="decoder-card__title">Ungrouped Concurrent Roles at the Same Employer</span>
+                <span class="decoder-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="decoder-card__body">
+                <p class="decoder-claim"><strong>What happens:</strong> Two overlapping "Present" roles at the same company listed as separate employer blocks.</p>
+                <p class="decoder-verdict"><strong>Verdict:</strong> Group both roles under ONE single employer header. Older ATS date parsers sum separate entries and falsely double-count total years.</p>
+              </div>
+            </details>
+
+            <details class="decoder-card decoder-card--noise" data-bs-type="noise">
+              <summary class="decoder-card__summary">
+                <span class="decoder-tag decoder-tag--noise">AI OVERTHINKING</span>
+                <span class="decoder-card__title">Upwork-Style Bio Details &amp; Personal Disclosures</span>
+                <span class="decoder-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="decoder-card__body">
+                <p class="decoder-claim"><strong>What happens:</strong> AI suggests adding your time zone, weekly availability, headshot photo, or employer ownership structure.</p>
+                <p class="decoder-verdict"><strong>Verdict:</strong> Ignore completely. Keep personal disclosures and photos off a universal CV—save logistics for application forms or interviews.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             STAGE 05 — FINAL LAUNCH CHECKLIST
+             =============================================================== -->
+        <section class="stage-section reveal" id="stage-05" aria-labelledby="stage-05-title">
+          <div class="stage-head">
+            <div class="stage-kicker">
+              <span class="stage-code">STAGE_05 // SHIP</span>
+              <span class="stage-badge">Final Sign-Off</span>
+            </div>
+            <h2 class="stage-title" id="stage-05-title">60-Second Pre-Upload Launch Checklist</h2>
+            <p class="stage-summary">
+              Run these final five checks on your exported PDF, close the editor, and start submitting with confidence.
+            </p>
+          </div>
+
+          <div class="checklist-card checklist-card--launch">
+            <div class="checklist-card__header">
+              <span class="checklist-progress-text" id="launch-progress">0 of 5 verified</span>
+              <button type="button" class="text-reset-btn" data-reset-checklist="launch">Reset</button>
+            </div>
+            <ul class="checklist" id="launch-checklist">
+              <li class="checklist-item">
+                <label class="check-label">
+                  <input type="checkbox" class="check-input" data-check-id="launch-rename" data-group="launch">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-copy">
+                    <strong>Rename final file cleanly to <code>FirstName_LastName_CV.pdf</code></strong>
+                    <small>Strip version clutter like _v3, _final, or _edited before uploading to portals.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="checklist-item">
+                <label class="check-label">
+                  <input type="checkbox" class="check-input" data-check-id="launch-pages" data-group="launch">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-copy">
+                    <strong>Visual skim confirms exact 1- or 2-page fit with zero orphan lines</strong>
+                    <small>Check the bottom line of every page and verify no right-aligned dates wrapped.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="checklist-item">
+                <label class="check-label">
+                  <input type="checkbox" class="check-input" data-check-id="launch-links" data-group="launch">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-copy">
+                    <strong>Click-test every hyperlink in an Incognito browser window</strong>
+                    <small>Confirm email, LinkedIn, GitHub, portfolio, and Credly links resolve publicly without login walls.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="checklist-item">
+                <label class="check-label">
+                  <input type="checkbox" class="check-input" data-check-id="launch-meta" data-group="launch">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-copy">
+                    <strong>Inspect PDF Document Properties (Ctrl+D / Cmd+D) for clean metadata</strong>
+                    <small>Ensure hidden Title and Subject match your visible headline—no leftover draft titles.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="checklist-item">
+                <label class="check-label">
+                  <input type="checkbox" class="check-input" data-check-id="launch-stop" data-group="launch">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-copy">
+                    <strong>Close the editor and start applying</strong>
+                    <small>Once Stage 02 returns 0 blockers and your patches land, stop looping—use Stage 04 only for tailored high-priority roles.</small>
+                  </span>
+                </label>
+              </li>
+            </ul>
+
+            <div class="ready-banner" id="launch-ready-banner" hidden>
+              <span class="ready-banner__badge">READY TO SUBMIT</span>
+              <p>All 5 launch checks verified. Your Master CV is locked, ATS-clean, and ready to ship.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       EDITORIAL FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand-link" aria-label="Back to top">
+          <img src="assets/logo-light.png" alt="FolioSpec by JoeLabs" class="brand-logo brand-logo--light brand-logo--sm" height="28">
+          <img src="assets/logo-dark.png" alt="FolioSpec by JoeLabs" class="brand-logo brand-logo--dark brand-logo--sm" height="28">
+        </a>
+        <p class="footer-note">
+          An open, zero-fluff CV engineering protocol crafted under <strong>JoeLabs</strong>. Built for universal clarity, honest positioning, and 100% ATS compatibility.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <span class="mono-label">RAW PROMPTS</span>
+          <a href="prompts/01-cv-architect.md" target="_blank" rel="noopener noreferrer">01 · Master Architect (.md)</a>
+          <a href="prompts/02-zero-bs-auditor.md" target="_blank" rel="noopener noreferrer">02 · Zero-BS Auditor (.md)</a>
+          <a href="prompts/03-surgical-patcher.md" target="_blank" rel="noopener noreferrer">03 · Surgical Patcher (.md)</a>
+          <a href="prompts/04-role-tailor.md" target="_blank" rel="noopener noreferrer">04 · 30-Sec Role Tailor (.md)</a>
+        </div>
+        <div class="footer-col">
+          <span class="mono-label">PROJECT</span>
+          <!-- TODO (Batch 6): Replace href with final repository URL once created -->
+          <a href="https://github.com/yecreate" target="_blank" rel="noopener noreferrer" data-github-link>GitHub Repository ↗</a>
+          <a href="#variable-bar">Prompt Variables</a>
+          <a href="#bs-decoder">AI BS Decoder</a>
+          <a href="#top">Back to Top ↑</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="footer-year">2026</span> JoeLabs · FolioSpec SPEC v1.0</span>
+      <span>Static · Zero-Tracking · Local-First Storage</span>
+    </div>
+  </footer>
+
+  <!-- Toast Feedback Region -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast" role="status" hidden>
+      <span class="toast__dot" aria-hidden="true"></span>
+      <span class="toast__msg" id="toast-msg">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Data & Interactive Engine -->
+  <script src="js/prompts-data.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/tour.js" defer></script>
+</body>
+</html>
